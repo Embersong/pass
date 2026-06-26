@@ -9,6 +9,7 @@ const SPECIAL = '!@#$%^&*';
 function generatePassword(int $length, int $seed, bool $useUppercase = true, bool $useDigits = true, bool $useSpecial = false): string
 {
     $alphabet = LOWERCASE;
+
     if ($useUppercase) {
         $alphabet .= UPPERCASE;
     }
@@ -19,7 +20,7 @@ function generatePassword(int $length, int $seed, bool $useUppercase = true, boo
         $alphabet .= SPECIAL;
     }
     
-    $current = $seed;
+    $current = abs($seed) ?: 1;
     $result = "";
     for ($i = 0; $i < $length; $i++) {
         $current = nextRandom($current);
