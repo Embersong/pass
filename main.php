@@ -10,5 +10,4 @@ function println(string $value): void
     echo $value . PHP_EOL;
 }
 
-println(generatePassword(5));
 println(generatePassword(30));
