@@ -4,8 +4,9 @@ namespace hexlet\code;
 const LOWERCASE = 'abcdefghijklmnopqrstuvwxyz';
 const UPPERCASE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const DIGITS = '0123456789';
+const SPECIAL = '!@#$%^&*';
 
-function generatePassword(int $length, bool $useUppercase = true, bool $useDigits = true): string
+function generatePassword(int $length, bool $useUppercase = true, bool $useDigits = true, bool $useSpecial = false): string
 {
     $alphabet = LOWERCASE;
     if ($useUppercase) {
@@ -13,6 +14,9 @@ function generatePassword(int $length, bool $useUppercase = true, bool $useDigit
     }
     if ($useDigits) {
         $alphabet .= DIGITS;
+    }
+    if ($useSpecial) {
+        $alphabet .= SPECIAL;
     }
     $result = "";
     for ($i = 0; $i < $length; $i++) {
