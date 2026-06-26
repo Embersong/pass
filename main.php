@@ -3,6 +3,7 @@
 require_once __DIR__ . '/PasswordGenerator.php';
 
 use function hexlet\code\generatePassword;
+use function hexlet\code\checkPassword;
 
 // Готовый помощник: печатает значение и переносит строку.
 function println(string $value): void
@@ -10,11 +11,13 @@ function println(string $value): void
     echo $value . PHP_EOL;
 }
 
-println(generatePassword(8, 1));
-println(generatePassword(12, 123));
-println(generatePassword(12, 123, useSpecial: true));
-println(generatePassword(8, 1, useUppercase: false, useDigits: false));
+println(checkPassword('abc'));
+println(checkPassword('abcdefgh'));
+println(checkPassword('abcdef1234'));
+println(checkPassword('Abcdef1234'));
+println(checkPassword('Abcdef123!'));
 
-println(generatePassword(-3, 42));
-println(var_export(generatePassword(8, 0) === generatePassword(8, 1), true));
-println(var_export(generatePassword(8, -42) === generatePassword(8, 42), true));
+
+println(checkPassword(generatePassword(12, 123))) ;                              // => "Надёжный пароль (оценка 4 из 5)"
+println(checkPassword(generatePassword(12, 123, useSpecial: true)))  ;           // => "Очень надёжный пароль (оценка 5 из 5)"
+println(checkPassword(generatePassword(8, 1, useUppercase: false, useDigits: false)));// => "Слабый пароль (оценка 2 из 5)"
